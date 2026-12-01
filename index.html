@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;800&family=Caveat:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="cover">
+
+  <!-- NAVIGATION: data-page is the id of the page the button opens -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="#" data-page="home">Home</a></li>
+      <li><a href="#" data-page="about">About Me</a></li>
+      <li><a href="#" data-page="skills">Skills</a></li>
+      <li><a href="#" data-page="projects">Projects and Achievements</a></li>
+      <li><a href="#" data-page="contact">Contact</a></li>
+    </ul>
+    <span class="logo">b</span>
+  </nav>
+
+  <!-- PAGE 1: HOME (click the pointer to open the Hello page) -->
+  <section id="home" class="page home active">
+    <h1 class="giant">Personal<br>Portfolio</h1>
+    <p class="home-name">Brianna Mei L. Halili</p>
+    <button class="cursor cursor-home" data-page="hello" aria-label="Continue"></button>
+  </section>
+
+  <!-- PAGE 2: HELLO -->
+  <section id="hello" class="page hello">
+    <h2 class="big-title">Hello, I'm<br>Brianna Mei L. Halili</h2>
+    <p class="tagline">Connecting technology with possibilities.</p>
+    <img class="photo" src="images/photo.jpg" alt="Photo of the student">
+    <div class="dots"></div>
+    <div class="cursor cursor-hello"></div>
+  </section>
+
+  <!-- PAGE 3: ABOUT ME -->
+  <section id="about" class="page about">
+    <h2 class="giant-title">About Me <span class="cursor cursor-inline"></span></h2>
+
+    <div class="text-block">
+      <p>I'm currently a 3rd year IT student studying at FEU Cavite that is passionate about technology, creativity, and developing intuitive, user-friendly digital solutions.</p>
+
+      <h3>Educational Background</h3>
+      <p><strong>Elementary</strong><br>Hepzibah Praisers Academe</p>
+      <p><strong>Secondary</strong><br>Maranatha Christian Academy of Imus</p>
+      <p><strong>Senior High School</strong><br>Philippine Christian University - Dasmariñas, Cavite</p>
+
+      <h3>Interests and Career Aspirations</h3>
+      <p>I’m interested in technology, computer systems and creating user-friendly web experiences. I’m aspiring to build a career in the IT industry where I can apply my knowledge, improve my technical and creative skills, and gain experience while also learning new technologies.</p>
+
+      <h3>Personal or professional goals</h3>
+      <p>My goal is to improve my skills, expand my knowledge on new technologies and grow. I aim to gain important experiences, strengthen my problem-solving and communication skills, and help on projects while remaining adaptable, responsible, and committed to lifelong learning.</p>
+    </div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- PAGE 4: SKILLS -->
+  <section id="skills" class="page skills">
+    <h2 class="giant-title right">Skills</h2>
+    <div class="cursor cursor-skills"></div>
+
+    <div class="skills-grid">
+      <div>
+        <h3>Technical Skills</h3>
+        <ul>
+          <li>Basic computer software setup</li>
+          <li>Operating system installation and configuration</li>
+          <li>Website development</li>
+          <li>Basic system administration</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Soft Skills</h3>
+        <ul>
+          <li>Responsibility and reliability</li>
+          <li>Communication</li>
+          <li>Willingness to learn</li>
+          <li>Teamwork and collaboration</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Programming languages or software knowledge</h3>
+        <ul>
+          <li>Python</li>
+          <li>Java</li>
+          <li>HTML</li>
+          <li>CSS</li>
+        </ul>
+      </div>
+
+      <div>
+        <h3>Other relevant competencies</h3>
+        <ul>
+          <li>Following instructions and procedures</li>
+          <li>Openness to feedback and improvement</li>
+          <li>Research and information gathering</li>
+          <li>Basic project coordination</li>
+        </ul>
+      </div>
+    </div>
+    <div class="dots"></div>
+  </section>
+
+  <!-- PAGE 5: PROJECTS AND ACHIEVEMENTS (one project is shown at a time) -->
+  <section id="projects" class="page projects">
+    <h2 class="big-title">Projects and<br>Achievements</h2>
+
+   <article class="project active">
+    <div class="project-text">
+        <h3>Cam Finder</h3>
+        <p>Project description: This project showcases cameras and its community where users can browse and share information about different camera models. The languages used are HTML and CSS</p>
+    <a href="https://yeongzaster.github.io/camfinder/" target="_blank" rel="noopener noreferrer">https://yeongzaster.github.io/camfinder/</a>
+    </div>
+        <img class="project-image" src="images/camfinder.jpg" alt="Screenshot of Cam Finder">
+    </article>
+
+    <article class="project reverse">
+      <div class="project-text">
+        <h3>Operating System and Configuration</h3>
+        <p>Project description: Learned Operating System installation and configuration tasks through the virtual machine, VMWare.</p>
+    </div>
+        <img class="project-image" src="images/sermng.jpg" alt="Screenshot of Server Manager">
+    </article>
+
+    <article class="project">
+    <div class="project-text">
+        <h3>Product Ordering Application</h3>
+        <p>Project description: Developed a React Native + Expo application for ordering products with a user-friendly interface.</p>
+    </div>
+        <img class="project-image" src="images/ordering.jpg" alt="Screenshot of Product Ordering Application">
+    </article>
+
+    <div class="project-controls">
+      <button id="prev-project">&lsaquo; Previous</button>
+      <span id="project-count">1 / 3</span>
+      <button id="next-project">Next &rsaquo;</button>
+    </div>
+  </section>
+
+ <!-- PAGE 6: CONTACT -->
+  <section id="contact" class="page contact">
+    <h2 class="giant-title center">Contact<br>Me <span class="cursor cursor-inline"></span></h2>
+    <div class="contact-info">
+      <strong>Email:</strong><br>
+      <strong>briannamei.linghoy@gmail.com</strong><br>
+      <strong>GitHub:</strong><br>
+      <strong><a href="https://github.com/yeongzaster" target="_blank" rel="noopener noreferrer">https://github.com/yeongzaster</a></strong>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
