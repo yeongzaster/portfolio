@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 210" width="140" height="210" aria-hidden="true">
+  <defs>
+    <pattern id="dots" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <circle cx="4" cy="4" r="3" fill="#fff"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset="1" stop-color="#555"/>
+    </linearGradient>
+    <mask id="shape">
+      <path d="M5 5 L5 175 L50 135 L80 205 L105 194 L75 125 L135 125 Z" fill="url(#fade)"/>
+    </mask>
+  </defs>
+  <rect width="140" height="210" fill="url(#dots)" mask="url(#shape)"/>
+</svg>

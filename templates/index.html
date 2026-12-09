@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}About Me{% endblock %}
+{% block content %}
+<main class="page about">
+  <div class="halftone"></div>
+  <h2 class="big">About Me<span class="cursor-wrap" style="--x:.3em;--y:-.55em;--h:.8em"><img class="cursor" src="{{ url_for('static', filename='cursor.svg') }}" alt=""></span></h2>
+  <div class="about-body">
+  <div class="about-photo">
+    {% if site.about.photo %}<img src="{{ url_for('static', filename='uploads/' + site.about.photo) }}" alt="Photo of {{ site.home.name }}">{% endif %}
+  </div>
+  <div class="about-text">
+    <p>{{ site.about.intro }}</p>
+
+    <h3><u>Educational Background</u></h3>
+    <p><strong>Elementary</strong><br>{{ site.about.elementary }}</p>
+    <p><strong>Secondary</strong><br>{{ site.about.secondary }}</p>
+    {% if site.about.senior_high %}<p><strong>Senior High School</strong><br>{{ site.about.senior_high }}</p>{% endif %}
+
+    <h3><u>Interests and Career Aspirations</u></h3>
+    <p>{{ site.about.interests }}</p>
+
+    <h3><u>Personal or professional goals</u></h3>
+    <p>{{ site.about.goals }}</p>
+  </div>
+  </div>
+</main>
+{% endblock %}

@@ -1,0 +1,81 @@
+{
+  "admin": {
+    "username": "admin",
+    "password_hash": "scrypt:32768:8:1$gsrf5RswOEmc6EoZ$4657d0ad27e0eb17cef8a05d69829bfcb88276ae0f133485e392edb5c4464779d0417dcd1f70709f2eb27bdc20aa2a5d7539dd675cda407f43319ef8b7f9c569"
+  },
+  "home": {
+    "hero_title": "Portfolio",
+    "name": "Brianna Mei L. Halili",
+    "tagline": "Connecting technology with possibilities."
+  },
+  "skills": {
+    "technical": [
+      "Basic computer software setup",
+      "Operating system installation and configuration",
+      "Website development",
+      "Basic system administration"
+    ],
+    "soft": [
+      "Responsibility and reliability",
+      "Communication",
+      "Willingness to learn",
+      "Teamwork and collaboration"
+    ],
+    "languages": [
+      "Python",
+      "Java",
+      "HTML",
+      "CSS"
+    ],
+    "other": [
+      "Following instructions and procedures",
+      "Openness to feedback and improvement",
+      "Research and information gathering",
+      "Basic project coordination"
+    ]
+  },
+  "projects": [
+    {
+      "id": "6accb0f7",
+      "name": "Cam Finder",
+      "description": "Cam Finder is a website for people who are into cameras. Users can look at the specs of the cameras and connect to a community with the same interest.",
+      "link": "https://yeongzaster.github.io/camfinder/",
+      "image": "4a820f2dd7_Screenshot_2026-12-01_171805.png"
+    },
+    {
+      "id": "a7eb2daf",
+      "name": "Evently",
+      "description": "A digital calendar that allows users to organize and manage their schedules.",
+      "link": "https://tiger-kvlzpc.my.canva.site/",
+      "image": "250027c8fb_Screenshot_2026-12-03_173246.png"
+    },
+    {
+      "id": "a4513360",
+      "name": "Moving Car Animation",
+      "description": "A moving car animation made on Adobe Animate and all the elements from the video are made on Adobe Photoshop.",
+      "link": "https://tiger-kvlzpc.my.canva.site/animate",
+      "image": "fdddfb91af_Screenshot_2026-12-03_174353.png"
+    },
+    {
+      "id": "1c3715b0",
+      "name": "Project 01",
+      "description": "Short description",
+      "link": "",
+      "image": ""
+    }
+  ],
+  "contact": {
+    "email": "anyana124@gmail.com",
+    "extra_label": "Github",
+    "extra_value": "https://github.com/yeongzaster"
+  },
+  "about": {
+    "photo": "616d111ce9_Photo_12-9-26_7_40_15_AM.jpg",
+    "senior_high": "Philippine Christian University - Dasmariñas, Cavite",
+    "intro": "I'm currently a 3rd year IT student studying at FEU Cavite that is passionate about technology, creativity, and developing intuitive, user-friendly digital solutions.",
+    "elementary": "Hephzibah Praisers Academe",
+    "secondary": "Maranatha Christian Academy of Imus",
+    "interests": "I'm interested in technology, computer systems and creating user-friendly web experiences. I'm aspiring to build a career in the IT industry where I can apply my knowledge, improve my technical and creative skills, and gain experience while also learning new technologies.",
+    "goals": "My goal is to improve my skills, expand my knowledge on new technologies and grow. I aim to gain important experiences, strengthen my problem-solving and communication skills, and help on projects while remaining adaptable, responsible, and committed to lifelong learning."
+  }
+}

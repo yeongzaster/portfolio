@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Admin login{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<main class="login">
+  <h1 class="big">Admin</h1>
+  {% include "_flash.html" %}
+  <form method="post">
+    <label>Username <input name="username" required autofocus></label>
+    <label>Password <input name="password" type="password" required></label>
+    <button>Log in</button>
+  </form>
+  <a href="{{ url_for('home') }}">Back to site</a>
+</main>
+{% endblock %}

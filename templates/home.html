@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block nav %}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="halftone"></div>
+  <h1 class="mega">{{ site.home.hero_title }}<span class="cursor-wrap" style="--x:-.03em;--y:-.2em;--h:.5em"><img class="cursor" src="{{ url_for('static', filename='cursor.svg') }}" alt=""></span></h1>
+
+  <div class="hello">
+    <div>
+      <h2 class="big">Hello, I'm<br>{{ site.home.name }}</h2>
+      <p class="tagline">{{ site.home.tagline }}</p>
+    </div>
+  </div>
+
+  <div class="hero-bottom">
+    <nav>
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About Me</a>
+      <a href="{{ url_for('skills') }}">Skills</a>
+      <a href="{{ url_for('projects') }}">Projects and Achievements</a>
+      <a href="{{ url_for('contact') }}">Contact</a>
+    </nav>
+    <a class="logo" href="{{ url_for('admin') }}" title="Admin">b</a>
+  </div>
+</section>
+{% endblock %}

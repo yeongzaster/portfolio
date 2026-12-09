@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Admin{% endblock %}
+{% block nav %}{% endblock %}
+{% block body_class %}admin{% endblock %}
+{% block content %}
+<div class="admin-wrap">
+  <header class="admin-bar">
+    <h1>Edit website</h1>
+    <div><a href="{{ url_for('home') }}" target="_blank">View site</a>
+         <a href="{{ url_for('logout') }}">Log out</a></div>
+  </header>
+  {% include "_flash.html" %}
+
+  <section id="home">
+    <h2>Home</h2>
+    <form method="post" action="{{ url_for('save_section', section='home') }}">
+      <label>Big title <input name="hero_title" value="{{ site.home.hero_title }}"></label>
+      <label>Your name <input name="name" value="{{ site.home.name }}"></label>
+      <label>Tagline <input name="tagline" value="{{ site.home.tagline }}"></label>
+      <button>Save home</button>
+    </form>
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <form method="post" action="{{ url_for('save_section', section='about') }}" enctype="multipart/form-data">
+      <label>Photo {% if site.about.photo %}<img class="thumb" src="{{ url_for('static', filename='uploads/' + site.about.photo) }}">{% endif %}
+        <input type="file" name="image" accept="image/*"></label>
+      <label>Intro <textarea name="intro" rows="3">{{ site.about.intro }}</textarea></label>
+      <label>Elementary <input name="elementary" value="{{ site.about.elementary }}"></label>
+      <label>Secondary <input name="secondary" value="{{ site.about.secondary }}"></label>
+      <label>Senior High School <input name="senior_high" value="{{ site.about.senior_high or '' }}"></label>
+      <label>Interests and career aspirations <textarea name="interests" rows="4">{{ site.about.interests }}</textarea></label>
+      <label>Personal or professional goals <textarea name="goals" rows="4">{{ site.about.goals }}</textarea></label>
+      <button>Save about</button>
+    </form>
+  </section>
+
+  <section id="skills">
+    <h2>Skills <small>one item per line</small></h2>
+    <form method="post" action="{{ url_for('save_section', section='skills') }}">
+      <label>Technical skills <textarea name="technical" rows="5">{{ site.skills.technical|join('\n') }}</textarea></label>
+      <label>Soft skills <textarea name="soft" rows="5">{{ site.skills.soft|join('\n') }}</textarea></label>
+      <label>Programming languages or software <textarea name="languages" rows="5">{{ site.skills.languages|join('\n') }}</textarea></label>
+      <label>Other relevant competencies <textarea name="other" rows="5">{{ site.skills.other|join('\n') }}</textarea></label>
+      <button>Save skills</button>
+    </form>
+  </section>
+
+  <section id="projects">
+    <h2>Projects and Achievements</h2>
+    {% for p in site.projects %}
+    <div class="card">
+      <form method="post" action="{{ url_for('update_project', pid=p.id) }}" enctype="multipart/form-data">
+        <label>Name <input name="name" value="{{ p.name }}"></label>
+        <label>Description <textarea name="description" rows="4">{{ p.description }}</textarea></label>
+        <label>Link <input name="link" type="text" placeholder="https://github.com/you/project" value="{{ p.link or '' }}"></label>
+        <label>Image {% if p.image %}<img class="thumb" src="{{ url_for('static', filename='uploads/' + p.image) }}">{% endif %}
+          <input type="file" name="image" accept="image/*"></label>
+        <button>Save project</button>
+      </form>
+      <form method="post" action="{{ url_for('delete_project', pid=p.id) }}"
+            onsubmit="return confirm('Delete this project?')">
+        <button class="danger">Delete</button>
+      </form>
+    </div>
+    {% endfor %}
+    <div class="card">
+      <h3>Add a project</h3>
+      <form method="post" action="{{ url_for('add_project') }}" enctype="multipart/form-data">
+        <label>Name <input name="name" required></label>
+        <label>Description <textarea name="description" rows="4"></textarea></label>
+        <label>Link <input name="link" type="text" placeholder="https://github.com/you/project"></label>
+        <label>Image <input type="file" name="image" accept="image/*"></label>
+        <button>Add project</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <form method="post" action="{{ url_for('save_section', section='contact') }}">
+      <label>Email <input name="email" type="email" value="{{ site.contact.email }}"></label>
+      <label>Second contact label <small>(e.g. Phone, LinkedIn, GitHub)</small>
+        <input name="extra_label" value="{{ site.contact.extra_label or 'Phone' }}"></label>
+      <label>Second contact <input name="extra_value" value="{{ site.contact.extra_value or '' }}"></label>
+      <button>Save contact</button>
+    </form>
+  </section>
+
+  <section id="account">
+    <h2>Login details</h2>
+    <form method="post" action="{{ url_for('change_password') }}">
+      <label>Username <input name="username" value="{{ site.admin.username }}"></label>
+      <label>Current password <input name="current" type="password" required></label>
+      <label>New password <input name="new" type="password" required></label>
+      <label>Confirm new password <input name="confirm" type="password" required></label>
+      <button>Update login</button>
+    </form>
+  </section>
+</div>
+{% endblock %}

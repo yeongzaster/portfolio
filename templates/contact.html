@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Contact{% endblock %}
+{% block content %}
+<main class="page contact">
+  <h2 class="big">Contact<span class="cursor-wrap" style="--x:-.62em;--y:-.45em;--h:.8em"><img class="cursor" src="{{ url_for('static', filename='cursor.svg') }}" alt=""></span><br>Me</h2>
+  <div class="contact-info">
+    <strong>Email:</strong>
+    <a href="mailto:{{ site.contact.email }}">{{ site.contact.email }}</a>
+  </div>
+  {% if site.contact.extra_value %}
+  <div class="contact-info extra">
+    <strong>{{ site.contact.extra_label or 'Contact' }}:</strong>
+    {% set url = site.contact.extra_value|as_link %}
+    {% if url %}<a href="{{ url }}" target="_blank" rel="noopener">{{ site.contact.extra_value }}</a>
+    {% else %}<span>{{ site.contact.extra_value }}</span>{% endif %}
+  </div>
+  {% endif %}
+</main>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Skills{% endblock %}
+{% block content %}
+<main class="page skills">
+  <div class="halftone"></div>
+  <img class="cursor cursor-skills" src="{{ url_for('static', filename='cursor.svg') }}" alt="">
+  <h2 class="big skills-title">Skills</h2>
+  <div class="skills-grid">
+    <section><h3>Technical Skills</h3>
+      <ul>{% for s in site.skills.technical %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    <section><h3>Soft Skills</h3>
+      <ul>{% for s in site.skills.soft %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    <section><h3>Programming languages or software knowledge</h3>
+      <ul>{% for s in site.skills.languages %}<li>{{ s }}</li>{% endfor %}</ul></section>
+    <section><h3>Other relevant competencies</h3>
+      <ul>{% for s in site.skills.other %}<li>{{ s }}</li>{% endfor %}</ul></section>
+  </div>
+</main>
+{% endblock %}

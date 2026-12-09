@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Projects and Achievements{% endblock %}
+{% block content %}
+<main class="page">
+  <h2 class="big">Projects and<br>Achievements</h2>
+  {% for p in site.projects %}
+  <article class="project {{ 'flip' if loop.index0 is odd }}">
+    <div class="project-text">
+      <h3>{{ p.name }}</h3>
+      <p>{{ p.description }}</p>
+      {% if p.link %}<a class="project-link" href="{{ p.link }}" target="_blank" rel="noopener">View project</a>{% endif %}
+    </div>
+    {% if p.image %}
+    <img src="{{ url_for('static', filename='uploads/' + p.image) }}" alt="{{ p.name }}">
+    {% endif %}
+  </article>
+  {% else %}
+  <p class="empty">No projects yet. Add one from the admin page.</p>
+  {% endfor %}
+</main>
+{% endblock %}
